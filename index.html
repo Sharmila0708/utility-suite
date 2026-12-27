@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickPrep Tools — Free, Private On-Device Web Utilities</title>
+  <meta
+    name="description"
+    content="Free, zero-login browser tools for resizing portal photos, combining ID cards, cleaning signatures, splitting audio, and extracting text. Everything runs privately on your device."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Design System -->
+  <link rel="stylesheet" href="./shared/css/tokens.css" />
+  <link rel="stylesheet" href="./shared/css/base.css" />
+  <link rel="stylesheet" href="./shared/css/components.css" />
+
+  <style>
+    .home-hero {
+      text-align: center;
+      padding: 56px 0 36px;
+    }
+    .home-hero p {
+      margin: 12px auto 0;
+      max-width: 600px;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .tool-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+    .tool-card.is-live:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-blue);
+    }
+    .tool-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tool-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    .tool-card.is-soon {
+      opacity: 0.72;
+    }
+    .tool-card.is-soon .tool-icon {
+      background: var(--bg-page);
+      color: var(--text-muted);
+    }
+    .tool-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .trust-strip {
+      margin-top: 48px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+    .trust-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .trust-item span {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="home-hero">
+      <h1>Everyday Document, Photo & Audio Tools</h1>
+      <p>
+        Get form uploads, photos, and files ready in seconds. No sign-ups, no watermarks,
+        and 100% processed inside your browser.
+      </p>
+    </section>
+
+    <section class="tools-grid" aria-label="Available tools">
+      <!-- Tool #1: Live -->
+      <article class="card tool-card is-live">
+        <div class="tool-card-top">
+          <div class="tool-icon" aria-hidden="true">📐</div>
+          <span class="status-pill is-success">Live</span>
+        </div>
+        <h3>Photo Size Prepper</h3>
+        <p>
+          Crop, resize, and compress photos or signatures to exact pixel dimensions and KB
+          limits for exam, passport, visa, and job portals.
+        </p>
+        <a href="./tools/photo-size-prepper/index.html" class="btn btn-primary btn-full">
+          Open Photo Size Prepper →
+        </a>
+      </article>
+
+      <!-- Tool #2: Coming Soon -->
+      <article class="card tool-card is-soon">
+        <div class="tool-card-top">
+          <div class="tool-icon" aria-hidden="true">🪪</div>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+        <h3>Front & Back ID Card Combiner</h3>
+        <p>
+          Place front and back photos of a license, ID, or insurance card neatly onto one
+          printable A4 PDF or JPG.
+        </p>
+        <button type="button" class="btn btn-secondary btn-full" disabled>In Development</button>
+      </article>
+
+      <!-- Tool #3: Coming Soon -->
+      <article class="card tool-card is-soon">
+        <div class="tool-card-top">
+          <div class="tool-icon" aria-hidden="true">✍️</div>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+        <h3>Paper Signature Cleaner</h3>
+        <p>
+          Strip gray paper backgrounds from a phone photo of your handwritten signature and
+          download a crisp transparent PNG.
+        </p>
+        <button type="button" class="btn btn-secondary btn-full" disabled>In Development</button>
+      </article>
+
+      <!-- Tool #4: Coming Soon -->
+      <article class="card tool-card is-soon">
+        <div class="tool-card-top">
+          <div class="tool-icon" aria-hidden="true">🎵</div>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+        <h3>Smart Audio Splitter</h3>
+        <p>
+          Automatically split or shrink long voice notes and recordings to fit WhatsApp
+          (15 MB), Gmail (24 MB), or custom time chunks.
+        </p>
+        <button type="button" class="btn btn-secondary btn-full" disabled>In Development</button>
+      </article>
+
+      <!-- Tool #5: Coming Soon -->
+      <article class="card tool-card is-soon">
+        <div class="tool-card-top">
+          <div class="tool-icon" aria-hidden="true">📝</div>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+        <h3>Photo-to-Text (OCR) Extractor</h3>
+        <p>
+          Copy printed text directly from photos of bills, textbook pages, business cards,
+          or screenshots.
+        </p>
+        <button type="button" class="btn btn-secondary btn-full" disabled>In Development</button>
+      </article>
+    </section>
+
+    <section class="card trust-strip" aria-label="Privacy guarantees">
+      <div class="trust-item">
+        <strong>🔒 100% On-Device</strong>
+        <span>Your files never leave your phone or laptop.</span>
+      </div>
+      <div class="trust-item">
+        <strong>⚡ Instant & Free</strong>
+        <span>Zero accounts, zero email gates, zero watermarks.</span>
+      </div>
+      <div class="trust-item">
+        <strong>📱 Built for Mobile & Desktop</strong>
+        <span>Works smoothly whether you're at a desk or on your phone.</span>
+      </div>
+    </section>
+
+    <!-- Reserved AdSense Slot -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initLayout } from './shared/js/layout.js';
+    initLayout({ activeTool: 'home', basePath: './' });
+  </script>
+</body>
+</html>

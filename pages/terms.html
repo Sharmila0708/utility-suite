@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — QuickPrep Tools</title>
+  <meta name="description" content="Terms of Use for QuickPrep Tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../shared/css/tokens.css" />
+  <link rel="stylesheet" href="../shared/css/base.css" />
+  <link rel="stylesheet" href="../shared/css/components.css" />
+  <style>
+    .doc-page { padding: 40px 0 24px; }
+    .doc-card { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .doc-card h2 { margin-top: 8px; }
+    .doc-card p { color: var(--text-secondary); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container-narrow doc-page">
+    <article class="card doc-card">
+      <h1>Terms of Use</h1>
+      <p><strong>Last Updated:</strong> December 2026</p>
+
+      <h2>1. Free Utility Service</h2>
+      <p>
+        QuickPrep Tools provides free browser-based utilities "as is" for personal, educational,
+        and professional use.
+      </p>
+
+      <h2>2. Portal Requirements Verification</h2>
+      <p>
+        While our presets are designed around common passport, visa, and exam guidelines, official
+        portal requirements can change without notice. Always verify your downloaded file's exact
+        dimensions, format, and quality against the official application instructions before
+        submitting.
+      </p>
+
+      <h2>3. User Responsibility</h2>
+      <p>
+        Because all processing happens locally in your browser, you retain full ownership and
+        responsibility for any files you process using our tools.
+      </p>
+
+      <h2>4. Limitation of Liability</h2>
+      <p>
+        QuickPrep Tools is not liable for rejected applications, missed deadlines, or any indirect
+        damages resulting from the use of this website.
+      </p>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { initLayout } from '../shared/js/layout.js';
+    initLayout({ activeTool: 'terms', basePath: '../' });
+  </script>
+</body>
+</html>

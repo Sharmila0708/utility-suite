@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — QuickPrep Tools</title>
+  <meta
+    name="description"
+    content="Learn about QuickPrep Tools—free, zero-login browser utilities built for 100% on-device privacy."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../shared/css/tokens.css" />
+  <link rel="stylesheet" href="../shared/css/base.css" />
+  <link rel="stylesheet" href="../shared/css/components.css" />
+  <style>
+    .doc-page { padding: 40px 0 24px; }
+    .doc-card { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .doc-card h2 { margin-top: 8px; }
+    .doc-card p, .doc-card li { color: var(--text-secondary); font-size: 0.95rem; }
+    .doc-card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container-narrow doc-page">
+    <article class="card doc-card">
+      <h1>About QuickPrep Tools</h1>
+      <p>
+        QuickPrep Tools was built to solve everyday digital headaches—like resizing a passport photo
+        to 50 KB, preparing a clean signature for an exam form, or splitting a long voice note—in
+        seconds, without creating an account or uploading private files to an unknown server.
+      </p>
+
+      <h2>Our Core Principles</h2>
+      <ul>
+        <li>
+          <strong>100% On-Device Privacy:</strong> All image and file processing runs locally inside
+          your web browser. Your files never leave your device.
+        </li>
+        <li>
+          <strong>Zero Login, Zero Friction:</strong> Come in, get your file ready, and leave
+          happy—no email walls, no watermarks, and no countdown timers.
+        </li>
+        <li>
+          <strong>Built for Real Portal Rules:</strong> Presets are designed around strict dimension
+          and KB requirements used by exam, visa, banking, and job portals.
+        </li>
+      </ul>
+
+      <h2>What’s Coming Next</h2>
+      <p>
+        We are actively expanding our free utility suite with a Front & Back ID Card Combiner,
+        Paper Signature Cleaner, Smart Audio Splitter, and Photo-to-Text (OCR) Extractor.
+      </p>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { initLayout } from '../shared/js/layout.js';
+    initLayout({ activeTool: 'about', basePath: '../' });
+  </script>
+</body>
+</html>

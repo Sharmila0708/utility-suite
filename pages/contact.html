@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — QuickPrep Tools</title>
+  <meta name="description" content="Contact QuickPrep Tools for support or preset requests." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../shared/css/tokens.css" />
+  <link rel="stylesheet" href="../shared/css/base.css" />
+  <link rel="stylesheet" href="../shared/css/components.css" />
+  <style>
+    .doc-page { padding: 40px 0 24px; }
+    .doc-card { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .doc-card p { color: var(--text-secondary); font-size: 0.95rem; }
+    .contact-box {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--brand-blue-soft);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container-narrow doc-page">
+    <article class="card doc-card">
+      <h1>Contact Us</h1>
+      <p>
+        Found a bug, want us to add a specific exam or visa preset, or have an idea for a new
+        no-login browser tool? We would love to hear from you.
+      </p>
+
+      <div class="contact-box">
+        <strong>Email Support & Preset Requests</strong>
+        <p style="margin-top: 6px;">
+          Reach us at: <a href="mailto:sharmilaabdul78@gmail.com">Email QuickPrep Support</a>
+        </p>
+      </div>
+
+      <p>
+        Please do not attach sensitive personal photos or ID documents to your email—just let us
+        know the portal name and its required pixel/KB limits, and we will add the preset!
+      </p>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { initLayout } from '../shared/js/layout.js';
+    initLayout({ activeTool: 'contact', basePath: '../' });
+  </script>
+</body>
+</html>

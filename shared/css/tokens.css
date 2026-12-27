@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Calm Utility Design System — Global Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent Colors */
+  --brand-blue: #2563EB;
+  --brand-blue-hover: #1D4ED8;
+  --brand-blue-soft: #EFF6FF;
+
+  /* Surfaces & Backgrounds */
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-canvas-dark: #0F172A;
+
+  /* Typography Colors */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  /* Borders & Dividers */
+  --border-color: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* Status & Feedback Colors */
+  --success: #16A34A;
+  --success-soft: #F0FDF4;
+  --warning: #D97706;
+  --warning-soft: #FFFBEB;
+  --error: #DC2626;
+  --error-soft: #FEF2F2;
+  --privacy-teal: #0D9488;
+  --privacy-teal-soft: #F0FDFA;
+
+  /* Typography Families */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Border Radii */
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+
+  /* Elevation & Layout */
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --shadow-dropdown: 0 10px 28px rgba(15, 23, 42, 0.12);
+  --header-height: 64px;
+  --max-width-content: 1120px;
+  --max-width-narrow: 760px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+}

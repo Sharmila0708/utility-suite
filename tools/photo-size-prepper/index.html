@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Size Prepper — Resize Photos & Signatures to Exact KB & Pixels</title>
+  <meta
+    name="description"
+    content="Crop, resize, and compress photos or signatures to exact pixel dimensions and target KB limits (20KB, 50KB, 100KB) for passport, visa, exam, and job portals. 100% private in your browser."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Design System + Tool-Specific Styles -->
+  <link rel="stylesheet" href="../../shared/css/tokens.css" />
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="../../shared/css/components.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- ====================================================================
+         SCREEN 1: LANDING & UPLOAD SCREEN
+         ==================================================================== -->
+    <section id="screen-landing" class="container-narrow landing-section">
+      <div class="hero-block">
+        <h1>Resize Photos & Signatures to Exact Portal Limits</h1>
+        <p class="text-secondary">
+          Set exact pixel dimensions and target KB size for exam, visa, and job forms.
+          Instant, free, and 100% on your device.
+        </p>
+      </div>
+
+      <!-- Inline Error / Heavy File Banner -->
+      <div id="landing-alert" class="alert-banner is-error hidden" role="alert">
+        <span id="landing-alert-text"></span>
+        <button type="button" id="btn-retry-file" class="btn btn-secondary btn-sm">
+          Try Another File
+        </button>
+      </div>
+
+      <!-- Primary Drop Zone Card -->
+      <div id="drop-zone" class="card drop-zone" tabindex="0" role="button" aria-label="Upload photo">
+        <input
+          type="file"
+          id="file-input"
+          class="sr-only"
+          accept="image/jpeg,image/png,image/webp"
+        />
+        <div class="drop-icon" aria-hidden="true">⬆️</div>
+        <button type="button" id="btn-choose-photo" class="btn btn-primary btn-lg">
+          Choose Photo
+        </button>
+        <p class="drop-helper">or drag & drop here, or press <kbd>Ctrl+V</kbd> to paste</p>
+        <p class="drop-caption">Supports JPG, PNG, WEBP · Max 25 MB · Processed locally</p>
+        <button type="button" id="btn-load-sample" class="btn btn-ghost btn-sm sample-link">
+          Or try with a sample portrait →
+        </button>
+      </div>
+
+      <!-- 5 Quick-Start Preset Pills -->
+      <div class="quick-presets-wrapper">
+        <p class="quick-presets-label">Popular Portal Presets (click to pre-select):</p>
+        <div id="quick-presets-row" class="quick-presets-row" role="radiogroup" aria-label="Quick presets">
+          <!-- Populated dynamically from presets.js -->
+        </div>
+      </div>
+
+      <!-- Below the Fold: How It Works -->
+      <section class="how-it-works" aria-label="How it works">
+        <h2>How It Works</h2>
+        <div class="steps-grid">
+          <div class="card step-card">
+            <span class="step-num">1</span>
+            <h3>Drop Your Photo</h3>
+            <p class="text-secondary">Pick a photo from your phone gallery, laptop, or paste a screenshot.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">2</span>
+            <h3>Pick Preset or Exact KB</h3>
+            <p class="text-secondary">Choose a ready-made exam/passport preset or type your form's exact rules.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">3</span>
+            <h3>Download Compliant File</h3>
+            <p class="text-secondary">Verify green checkmarks for pixels and KB size, then save immediately.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Below the Fold: FAQ Accordion -->
+      <section id="faq-section" class="faq-section" aria-label="Frequently Asked Questions">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="card faq-item">
+            <summary>Is my photo uploaded to any server?</summary>
+            <p>
+              No. Everything runs 100% locally inside your web browser using HTML5 Canvas. Your
+              photos and signatures never leave your phone or computer.
+            </p>
+          </details>
+          <details class="card faq-item">
+            <summary>Why do exam and government portals reject my photo?</summary>
+            <p>
+              Most portals strictly check three things: exact pixel dimensions (such as
+              200×230 px), file format (usually JPG), and a tight KB range (such as 20 KB to
+              50 KB). This tool checks all three before you download.
+            </p>
+          </details>
+          <details class="card faq-item">
+            <summary>How do I resize a handwritten signature to 10–20 KB?</summary>
+            <p>
+              Select the <strong>Signature (140×60 px · 10–20 KB)</strong> preset pill above,
+              upload a photo of your signature on plain white paper, align it with the center
+              line, and download the compliant JPG.
+            </p>
+          </details>
+          <details class="card faq-item">
+            <summary>What if my photo is smaller than the minimum KB requirement?</summary>
+            <p>
+              If a portal demands at least 20 KB and your compressed photo is 12 KB, our Preview
+              screen automatically detects it and offers a 1-click option to safely pad the file
+              above the minimum without hurting quality.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Reserved AdSense Slot -->
+      <div class="ad-slot" aria-label="Advertisement"></div>
+    </section>
+
+    <!-- ====================================================================
+         SCREENS 2 & 3: MAIN EDITOR (SPLIT WORKSPACE)
+         ==================================================================== -->
+    <section id="screen-editor" class="editor-workspace hidden" aria-label="Photo Editor">
+      <!-- LEFT PANE: Dark Interactive Crop Canvas -->
+      <div class="canvas-pane">
+        <!-- Top Floating Info Bar -->
+        <div class="canvas-top-bar">
+          <span id="orig-file-info" class="mono orig-info">photo.jpg · 0 × 0 px · 0 KB</span>
+          <button type="button" id="btn-replace-photo" class="btn btn-secondary btn-sm">
+            Replace Photo
+          </button>
+        </div>
+
+        <!-- Center Interactive Canvas Stage -->
+        <div id="crop-stage" class="crop-stage">
+          <canvas id="crop-canvas"></canvas>
+          <button
+            type="button"
+            id="btn-mobile-rotate"
+            class="mobile-rotate-fab"
+            title="Rotate 90°"
+            aria-label="Rotate 90 degrees clockwise"
+          >
+            ↻
+          </button>
+        </div>
+
+        <!-- Bottom Floating Adjust Bar (Desktop) -->
+        <div id="adjust-controls-bar" class="canvas-bottom-bar">
+          <div class="adjust-group">
+            <button type="button" id="btn-zoom-out" class="icon-btn" title="Zoom Out" aria-label="Zoom out">−</button>
+            <input type="range" id="zoom-slider" min="0.5" max="3" step="0.02" value="1" aria-label="Zoom" />
+            <button type="button" id="btn-zoom-in" class="icon-btn" title="Zoom In" aria-label="Zoom in">+</button>
+            <span id="zoom-value" class="mono adjust-readout">100%</span>
+          </div>
+
+          <div class="adjust-divider"></div>
+
+          <div class="adjust-group">
+            <button type="button" id="btn-rotate-left" class="icon-btn" title="Rotate Left 90°" aria-label="Rotate left 90 degrees">↺</button>
+            <button type="button" id="btn-rotate-right" class="icon-btn" title="Rotate Right 90°" aria-label="Rotate right 90 degrees">↻</button>
+            <button type="button" id="btn-flip-h" class="icon-btn" title="Flip Horizontal" aria-label="Flip horizontal">⇄</button>
+          </div>
+
+          <div class="adjust-divider"></div>
+
+          <div class="adjust-group">
+            <label for="straighten-slider" class="adjust-label">Tilt</label>
+            <input type="range" id="straighten-slider" min="-15" max="15" step="0.5" value="0" />
+            <span id="straighten-value" class="mono adjust-readout">0°</span>
+          </div>
+
+          <div class="adjust-divider"></div>
+
+          <div class="adjust-group">
+            <button type="button" id="btn-toggle-guide" class="icon-btn is-active" title="Toggle Face/Alignment Guide">
+              Guide
+            </button>
+            <button type="button" id="btn-reset-crop" class="icon-btn" title="Reset Crop">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANE: Preset & Custom Size Control Panel -->
+      <aside class="control-pane">
+        <!-- Mode Tabs -->
+        <div class="panel-tabs" role="tablist">
+          <button type="button" id="tab-btn-presets" class="tab-btn is-active" role="tab" aria-selected="true">
+            Portal Presets
+          </button>
+          <button type="button" id="tab-btn-custom" class="tab-btn" role="tab" aria-selected="false">
+            Custom Size
+          </button>
+          <button type="button" id="tab-btn-adjust" class="tab-btn mobile-only-tab" role="tab" aria-selected="false">
+            Adjust
+          </button>
+        </div>
+
+        <!-- Scrollable Panel Body -->
+        <div class="panel-body">
+          <!-- TAB 1: Portal Presets -->
+          <div id="panel-presets" class="tab-panel">
+            <div class="search-box">
+              <input
+                type="text"
+                id="preset-search"
+                placeholder="Search exam, visa, or portal... (e.g. Passport, SSC)"
+                aria-label="Search presets"
+              />
+              <button type="button" id="preset-search-clear" class="search-clear hidden" aria-label="Clear search">
+                ×
+              </button>
+            </div>
+            <div id="preset-list" class="preset-list">
+              <!-- Populated dynamically from presets.js -->
+            </div>
+          </div>
+
+          <!-- TAB 2: Custom Size -->
+          <div id="panel-custom" class="tab-panel hidden">
+            <div class="form-group">
+              <label class="field-label">Dimensions</label>
+              <div class="dim-row">
+                <input type="number" id="input-width" min="20" max="6000" value="413" aria-label="Width" />
+                <button
+                  type="button"
+                  id="btn-lock-ratio"
+                  class="lock-btn is-locked"
+                  title="Lock Aspect Ratio"
+                  aria-label="Toggle aspect ratio lock"
+                >
+                  🔗
+                </button>
+                <input type="number" id="input-height" min="20" max="6000" value="531" aria-label="Height" />
+                <select id="select-unit" aria-label="Dimension unit">
+                  <option value="px" selected>px</option>
+                  <option value="mm">mm</option>
+                  <option value="cm">cm</option>
+                  <option value="in">in</option>
+                </select>
+              </div>
+              <p id="unit-px-hint" class="field-hint mono hidden"></p>
+            </div>
+
+            <div class="form-group">
+              <div class="toggle-row">
+                <label for="toggle-limit-kb" class="field-label">Limit File Size (KB)</label>
+                <input type="checkbox" id="toggle-limit-kb" checked />
+              </div>
+
+              <div id="kb-inputs-group" class="kb-group">
+                <div class="kb-row">
+                  <div>
+                    <label for="input-min-kb" class="micro-label">Min KB (optional)</label>
+                    <input type="number" id="input-min-kb" min="1" max="5000" placeholder="None" />
+                  </div>
+                  <div>
+                    <label for="input-max-kb" class="micro-label">Max KB</label>
+                    <input type="number" id="input-max-kb" min="5" max="10000" value="50" />
+                  </div>
+                </div>
+                <div class="chip-row">
+                  <button type="button" class="kb-chip" data-kb="20">20 KB</button>
+                  <button type="button" class="kb-chip" data-kb="50">50 KB</button>
+                  <button type="button" class="kb-chip" data-kb="100">100 KB</button>
+                  <button type="button" class="kb-chip" data-kb="200">200 KB</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label">Output Format</label>
+              <div class="segmented-row" id="format-pills">
+                <button type="button" class="seg-btn is-active" data-format="image/jpeg">JPG</button>
+                <button type="button" class="seg-btn" data-format="image/png">PNG</button>
+                <button type="button" class="seg-btn" data-format="image/webp">WEBP</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label">Background Fill</label>
+              <div class="swatch-row" id="bg-swatches">
+                <button type="button" class="bg-swatch is-active" data-bg="#FFFFFF" title="White">
+                  <span class="swatch-dot" style="background: #ffffff"></span> White
+                </button>
+                <button type="button" class="bg-swatch" data-bg="#E0F2FE" title="Light Blue">
+                  <span class="swatch-dot" style="background: #e0f2fe"></span> Light Blue
+                </button>
+                <button type="button" class="bg-swatch" data-bg="transparent" title="Transparent (PNG)">
+                  <span class="swatch-dot swatch-transparent"></span> None
+                </button>
+              </div>
+            </div>
+
+            <details class="advanced-box">
+              <summary>Advanced Settings (DPI)</summary>
+              <div class="advanced-content">
+                <label for="select-dpi" class="micro-label">Print Metadata Resolution</label>
+                <select id="select-dpi">
+                  <option value="96">96 DPI (Web)</option>
+                  <option value="200">200 DPI (Standard)</option>
+                  <option value="300" selected>300 DPI (Passport / Print)</option>
+                </select>
+              </div>
+            </details>
+          </div>
+
+          <!-- TAB 3: Mobile Adjust Tab Host (JS moves adjust bar here on <640px) -->
+          <div id="panel-adjust-mobile" class="tab-panel hidden"></div>
+        </div>
+
+        <!-- Sticky Bottom CTA Footer -->
+        <div class="panel-footer">
+          <div id="live-summary-pill" class="mono summary-pill">
+            Output: 413 × 531 px · Target ≤ 50 KB · JPG
+          </div>
+          <button type="button" id="btn-preview-compliance" class="btn btn-primary btn-full">
+            Preview & Check Compliance →
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 4: SMART SIZE-FITTING & COMPLIANCE PREVIEW SCREEN
+         ==================================================================== -->
+    <section id="screen-preview" class="container preview-section hidden" aria-label="Compliance Preview">
+      <div class="preview-header">
+        <button type="button" id="btn-back-to-crop-top" class="btn btn-ghost btn-sm">
+          ← Edit Crop
+        </button>
+        <h2>Compliance Check & Preview</h2>
+      </div>
+
+      <!-- Top Compliance Checklist Pills -->
+      <div id="compliance-bar" class="compliance-bar">
+        <span id="pill-format" class="status-pill is-success">✓ Format: JPG</span>
+        <span id="pill-dimensions" class="status-pill is-success">✓ Dimensions: 0 × 0 px</span>
+        <span id="pill-filesize" class="status-pill is-success">✓ File Size: 0 KB</span>
+      </div>
+
+      <!-- Edge-Case Recovery Banner (Impossible KB / Below Min KB) -->
+      <div id="preview-edge-banner" class="alert-banner hidden" role="status">
+        <span id="preview-edge-text"></span>
+        <button type="button" id="btn-edge-action" class="btn btn-secondary btn-sm"></button>
+      </div>
+
+      <!-- Visual Comparison Card -->
+      <div class="card preview-card">
+        <div class="preview-toolbar">
+          <span class="text-secondary" style="font-size: 0.875rem">Visual Quality Check</span>
+          <div class="segmented-row compact-seg">
+            <button type="button" id="view-side-by-side" class="seg-btn is-active">Side-by-Side</button>
+            <button type="button" id="view-split-slider" class="seg-btn">Split Slider</button>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison -->
+        <div id="compare-side-by-side" class="compare-grid">
+          <div class="compare-box">
+            <span id="orig-meta-label" class="compare-tag mono">Original</span>
+            <div class="compare-img-wrap">
+              <img id="img-orig-preview" alt="Original uploaded photo" />
+            </div>
+          </div>
+          <div class="compare-box">
+            <span id="out-meta-label" class="compare-tag is-ready mono">Portal-Ready</span>
+            <div class="compare-img-wrap">
+              <img id="img-out-preview" alt="Processed portal-ready photo" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Split Slider Comparison -->
+        <div id="compare-split" class="split-container hidden">
+          <div class="split-stage">
+            <img id="split-out-img" alt="Processed photo" class="split-img" />
+            <div id="split-clip-wrapper" class="split-clip">
+              <img id="split-orig-img" alt="Original photo" class="split-img" />
+            </div>
+            <input
+              type="range"
+              id="split-range"
+              class="split-range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Compare original and processed image"
+            />
+          </div>
+        </div>
+
+        <!-- Quality Fine-Tune Strip -->
+        <div class="finetune-strip">
+          <p id="auto-fit-summary" class="text-secondary"></p>
+          <div class="quality-row" id="quality-control-row">
+            <label for="quality-slider" class="micro-label">Manual Quality</label>
+            <input type="range" id="quality-slider" min="10" max="100" step="1" value="85" />
+            <span id="quality-value" class="mono">85%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Download Action Bar -->
+      <div class="preview-actions">
+        <button type="button" id="btn-back-to-crop" class="btn btn-secondary">Back to Crop</button>
+        <button type="button" id="btn-download-ready" class="btn btn-primary btn-lg">
+          Download Ready Photo
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 6: DOWNLOAD & SUCCESS SCREEN
+         ==================================================================== -->
+    <section id="screen-success" class="container-narrow success-section hidden" aria-label="Download Complete">
+      <div class="card success-card">
+        <div class="success-badge" aria-hidden="true">✓</div>
+        <h2>Your photo is portal-ready!</h2>
+        <p class="text-secondary">Your file has been saved locally with zero watermarks.</p>
+
+        <!-- Final File Summary Box -->
+        <div class="file-summary-box">
+          <img id="success-thumb" class="success-thumb" alt="Final resized photo thumbnail" />
+          <div class="file-summary-details">
+            <label for="input-filename" class="micro-label">Rename file before downloading again:</label>
+            <div class="filename-edit-row">
+              <input type="text" id="input-filename" value="passport_photo" />
+              <span id="filename-ext" class="mono filename-ext">.jpg</span>
+            </div>
+            <p id="success-meta-row" class="mono success-meta"></p>
+          </div>
+        </div>
+
+        <!-- Next Action Buttons -->
+        <div class="success-actions">
+          <button type="button" id="btn-download-again" class="btn btn-primary btn-full">
+            Download Again
+          </button>
+          <button type="button" id="btn-prep-signature" class="btn btn-secondary btn-full">
+            ✍️ Prep a Signature Next
+          </button>
+          <button type="button" id="btn-resize-another" class="btn btn-ghost btn-full">
+            Resize Another Photo
+          </button>
+        </div>
+
+        <!-- Subtle Suite Discovery -->
+        <div class="suite-discovery">
+          <span>Filling out a form? Coming soon to QuickPrep Tools:</span>
+          <div class="discovery-pills">
+            <span class="badge-soon">🪪 Front & Back ID Card Combiner</span>
+            <span class="badge-soon">✍️ Paper Signature Cleaner</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 5: LOCAL PROCESSING OVERLAY (HEAVY FILES > 300ms)
+         ==================================================================== -->
+    <div id="overlay-processing" class="processing-overlay hidden" role="dialog" aria-modal="true">
+      <div class="card processing-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3 id="processing-status-text">Finding the sharpest quality...</h3>
+        <p class="text-secondary">🔒 Running locally in your browser — nothing is being uploaded.</p>
+        <button type="button" id="btn-cancel-processing" class="btn btn-ghost btn-sm">Cancel</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- Tool #1 Entry Module -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
