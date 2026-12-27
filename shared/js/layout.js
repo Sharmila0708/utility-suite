@@ -44,8 +44,8 @@ const TOOLS = [
   {
     id: 'signature-cleaner',
     name: 'Paper Signature Cleaner',
-    path: '#',
-    active: false,
+    path: 'tools/signature-cleaner/index.html',
+    active: true,
   },
   {
     id: 'audio-splitter',

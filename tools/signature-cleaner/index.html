@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper Signature Cleaner — Transparent PNG & White JPG | QuickPrep Tools</title>
+  <meta
+    name="description"
+    content="Remove gray paper backgrounds from a phone photo of your handwritten signature. Download a crisp transparent PNG or clean white JPG 100% inside your browser."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../shared/css/tokens.css" />
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="../../shared/css/components.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container sig-page">
+    <section class="sig-hero">
+      <div class="sig-badge">🔒 100% On-Device · No Server Uploads</div>
+      <h1>Paper Signature Cleaner</h1>
+      <p>
+        Turn a phone photo of your handwritten signature into a crisp
+        <strong>transparent PNG</strong> for PDFs or a <strong>clean white JPG</strong> for exam and job portals.
+      </p>
+    </section>
+
+    <section class="sig-workspace">
+      <!-- LEFT PANEL: Upload & Controls -->
+      <div class="sig-controls">
+        <!-- 1. Upload -->
+        <div class="card sig-panel">
+          <div class="sig-panel-header">
+            <h2>1. Upload Signature Photo</h2>
+            <div class="sig-actions">
+              <button type="button" id="btn-rotate" class="btn-ghost-sm" disabled>↻ Rotate</button>
+              <button type="button" id="btn-clear" class="btn-ghost-sm" disabled>✕ Clear</button>
+            </div>
+          </div>
+
+          <label class="sig-dropzone" id="drop-zone">
+            <input type="file" id="input-file" accept="image/*" hidden />
+            <div class="sig-drop-empty" id="drop-empty">
+              <span class="sig-drop-icon">✍️</span>
+              <strong>Tap or drag signature photo</strong>
+              <span>Best results: dark pen on plain white paper</span>
+            </div>
+            <img id="thumb-preview" class="sig-thumb" alt="Uploaded signature" hidden />
+          </label>
+        </div>
+
+        <!-- 2. Clean & Style -->
+        <div class="card sig-panel">
+          <h2>2. Clean & Enhance</h2>
+
+          <div class="sig-field">
+            <label for="threshold-range">
+              Background Removal: <strong id="threshold-val">185</strong>
+            </label>
+            <input type="range" id="threshold-range" min="80" max="245" step="1" value="185" />
+            <span class="sig-hint">Slide left to remove darker shadows; slide right to keep lighter pen strokes.</span>
+          </div>
+
+          <div class="sig-field">
+            <label for="strength-range">
+              Ink Boldness: <strong id="strength-val">1.4x</strong>
+            </label>
+            <input type="range" id="strength-range" min="1.0" max="3.0" step="0.1" value="1.4" />
+          </div>
+
+          <div class="sig-field-row">
+            <div class="sig-field">
+              <label for="ink-color">Ink Color</label>
+              <select id="ink-color" class="sig-select">
+                <option value="black">Pure Black</option>
+                <option value="blue">Royal Blue</option>
+                <option value="navy">Dark Navy</option>
+                <option value="original">Original Pen Color</option>
+              </select>
+            </div>
+
+            <div class="sig-field">
+              <label for="bg-mode">Background</label>
+              <select id="bg-mode" class="sig-select">
+                <option value="transparent">Transparent (PNG)</option>
+                <option value="white">Pure White</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="sig-check">
+            <input type="checkbox" id="opt-trim" checked />
+            <span>Auto-trim empty paper margins around signature</span>
+          </label>
+        </div>
+
+        <!-- 3. Download -->
+        <div class="card sig-panel">
+          <h2>3. Download</h2>
+
+          <div class="sig-field-row">
+            <div class="sig-field">
+              <label for="export-format">File Format</label>
+              <select id="export-format" class="sig-select">
+                <option value="png">Transparent PNG (.png)</option>
+                <option value="jpg">White-BG JPG (.jpg)</option>
+              </select>
+            </div>
+
+            <div class="sig-field" id="kb-limit-wrap" hidden>
+              <label for="max-kb">Max Size (Optional KB)</label>
+              <input
+                type="number"
+                id="max-kb"
+                class="sig-input"
+                placeholder="e.g. 50 (leave blank = HD)"
+                min="10"
+                max="2000"
+              />
+            </div>
+          </div>
+
+          <div class="sig-download-bar">
+            <button type="button" id="btn-download" class="sig-download-btn" disabled>
+              Download Clean Signature
+            </button>
+            <p class="sig-status" id="export-status">Upload a signature photo to get started.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Live Preview -->
+      <div class="card sig-preview-card">
+        <div class="sig-preview-header">
+          <div>
+            <h2>Live Preview</h2>
+            <span class="sig-meta" id="preview-meta">Waiting for signature photo...</span>
+          </div>
+          <div class="sig-preview-controls">
+            <button type="button" id="btn-compare" class="btn-ghost-sm" disabled>
+              Show Original
+            </button>
+            <button type="button" id="btn-reset" class="btn-ghost-sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="sig-canvas-stage is-checkerboard" id="canvas-stage">
+          <div class="sig-stage-empty" id="stage-empty">
+            Your cleaned signature will appear here in real time.
+          </div>
+          <canvas id="preview-canvas" hidden></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO & Helpful Info -->
+    <section class="sig-info-grid">
+      <article class="card sig-info-card">
+        <h3>How to Get the Cleanest Result</h3>
+        <ol>
+          <li>Sign on <strong>plain white paper</strong> using a dark black or blue pen.</li>
+          <li>Take a well-lit photo straight from above without harsh shadows.</li>
+          <li>Adjust <strong>Background Removal</strong> until all paper grain disappears, then boost <strong>Ink Boldness</strong> if needed.</li>
+          <li>Download as <strong>Transparent PNG</strong> for PDFs/Docs, or <strong>JPG</strong> with a KB limit for exam/job portals.</li>
+        </ol>
+      </article>
+
+      <article class="card sig-info-card">
+        <h3>Frequently Asked Questions</h3>
+        <p><strong>Is my signature saved on any server?</strong><br />Never. Your signature is processed strictly inside your browser's memory and vanishes as soon as you close the tab.</p>
+        <p><strong>Why does PNG have a checkerboard background?</strong><br />The gray-and-white grid simply indicates transparency—when you paste the PNG into a PDF or Word doc, only your ink appears.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
