@@ -27,7 +27,8 @@ export function clearSignature() {
 }
 
 export function resetAllState() {
-  clearSignature();
+  state.rotation = 0;
+  state.showOriginal = false;
   state.threshold = 36;
   state.strength = 1.4;
   state.inkColor = 'black';
