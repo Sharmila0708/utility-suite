@@ -36,6 +36,85 @@ function createWorkingCanvas(img, rotation) {
   return { canvas, ctx, w, h };
 }
 
+function getPercentileFromHist(hist, total, percentile) {
+  const target = total * percentile;
+  let sum = 0;
+  for (let v = 0; v < 256; v++) {
+    sum += hist[v];
+    if (sum >= target) return v;
+  }
+  return 255;
+}
+
+// Estimate local paper brightness across the photo so dim lighting and shadows
+// are removed cleanly instead of turning into a black box at low slider values
+function buildBackgroundMap(data, w, h) {
+  const cellSize = Math.max(64, Math.round(Math.max(w, h) / 14));
+  const cols = Math.max(1, Math.ceil(w / cellSize));
+  const rows = Math.max(1, Math.ceil(h / cellSize));
+
+  const cellBg = new Uint8Array(cols * rows);
+  const globalHist = new Uint32Array(256);
+  const hist = new Uint32Array(256);
+  let globalCount = 0;
+
+  for (let gy = 0; gy < rows; gy++) {
+    const y0 = gy * cellSize;
+    const y1 = Math.min(h, y0 + cellSize);
+    for (let gx = 0; gx < cols; gx++) {
+      const x0 = gx * cellSize;
+      const x1 = Math.min(w, x0 + cellSize);
+
+      hist.fill(0);
+      let count = 0;
+      for (let y = y0; y < y1; y += 3) {
+        const rowOffset = y * w;
+        for (let x = x0; x < x1; x += 3) {
+          const i = (rowOffset + x) * 4;
+          const lum = Math.min(
+            255,
+            Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2])
+          );
+          hist[lum]++;
+          globalHist[lum]++;
+          count++;
+        }
+      }
+      globalCount += count;
+      cellBg[gy * cols + gx] = count > 0 ? getPercentileFromHist(hist, count, 0.9) : 255;
+    }
+  }
+
+  const globalPaper = globalCount > 0 ? getPercentileFromHist(globalHist, globalCount, 0.9) : 255;
+  const minPaper = Math.round(globalPaper * 0.55);
+
+  const smallCanvas = document.createElement('canvas');
+  smallCanvas.width = cols;
+  smallCanvas.height = rows;
+  const smallCtx = smallCanvas.getContext('2d');
+  const smallImg = smallCtx.createImageData(cols, rows);
+
+  for (let idx = 0; idx < cols * rows; idx++) {
+    const val = Math.max(minPaper, cellBg[idx]);
+    const o = idx * 4;
+    smallImg.data[o] = val;
+    smallImg.data[o + 1] = val;
+    smallImg.data[o + 2] = val;
+    smallImg.data[o + 3] = 255;
+  }
+  smallCtx.putImageData(smallImg, 0, 0);
+
+  const bgCanvas = document.createElement('canvas');
+  bgCanvas.width = w;
+  bgCanvas.height = h;
+  const bgCtx = bgCanvas.getContext('2d');
+  bgCtx.imageSmoothingEnabled = true;
+  bgCtx.imageSmoothingQuality = 'high';
+  bgCtx.drawImage(smallCanvas, 0, 0, cols, rows, 0, 0, w, h);
+
+  return bgCtx.getImageData(0, 0, w, h).data;
+}
+
 export function renderSignature(targetCanvas, state) {
   if (!state.img) {
     return { width: 0, height: 0, metaText: 'Waiting for signature photo...' };
@@ -58,10 +137,12 @@ export function renderSignature(targetCanvas, state) {
 
   const imageData = workCtx.getImageData(0, 0, w, h);
   const data = imageData.data;
+  const bgData = buildBackgroundMap(data, w, h);
 
-  // Map 0–100% slider (higher = stronger removal) to 245–80 brightness cutoff
-  const threshold = 245 - (state.threshold / 100) * 165;
-  const falloff = Math.max(25, threshold * 0.45);
+  // Compare each pixel against local paper brightness (1.0 = paper)
+  // Higher % = stronger cleanup (removes shadows, grain, and faint page lines)
+  const cutoff = 0.92 - (state.threshold / 100) * 0.50;
+  const falloff = 0.18;
   const strength = state.strength;
   const isWhiteBg = state.bgMode === 'white';
   const solidInk = state.inkColor === 'original' ? null : INK_COLORS[state.inkColor];
@@ -76,10 +157,12 @@ export function renderSignature(targetCanvas, state) {
     const g = data[i + 1];
     const b = data[i + 2];
     const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    const bgLum = Math.max(20, bgData[i]);
+    const relLum = lum / bgLum;
 
     let alpha = 0;
-    if (lum < threshold) {
-      const normalized = (threshold - lum) / falloff;
+    if (relLum < cutoff) {
+      const normalized = (cutoff - relLum) / falloff;
       alpha = Math.min(1, normalized * strength);
     }
 
