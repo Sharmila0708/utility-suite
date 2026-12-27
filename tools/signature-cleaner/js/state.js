@@ -2,7 +2,7 @@ export const state = {
   img: null,
   url: null,
   rotation: 0,
-  threshold: 185,
+  threshold: 36,
   strength: 1.4,
   inkColor: 'black',       // 'black' | 'blue' | 'navy' | 'original'
   bgMode: 'transparent',   // 'transparent' | 'white'
@@ -28,7 +28,7 @@ export function clearSignature() {
 
 export function resetAllState() {
   clearSignature();
-  state.threshold = 185;
+  state.threshold = 36;
   state.strength = 1.4;
   state.inkColor = 'black';
   state.bgMode = 'transparent';

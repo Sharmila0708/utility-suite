@@ -14,10 +14,10 @@ const els = {
   btnClear: document.getElementById('btn-clear'),
   thresholdRange: document.getElementById('threshold-range'),
   thresholdVal: document.getElementById('threshold-val'),
+  thresholdPresets: document.getElementById('threshold-presets'),
   strengthRange: document.getElementById('strength-range'),
   strengthVal: document.getElementById('strength-val'),
   inkColor: document.getElementById('ink-color'),
-  bgMode: document.getElementById('bg-mode'),
   optTrim: document.getElementById('opt-trim'),
   exportFormat: document.getElementById('export-format'),
   kbLimitWrap: document.getElementById('kb-limit-wrap'),
@@ -33,6 +33,12 @@ const els = {
 };
 
 let rafId = null;
+
+function syncThresholdPresets(val) {
+  els.thresholdPresets.querySelectorAll('.preset-chip').forEach((btn) => {
+    btn.classList.toggle('is-active', Number(btn.dataset.threshold) === val);
+  });
+}
 
 function updateUploadUI() {
   const ready = hasSignature();
@@ -147,14 +153,28 @@ els.btnClear.addEventListener('click', () => {
   updatePreview();
 });
 
-// Cleaning sliders
+// Background Removal slider & quick presets
 els.thresholdRange.addEventListener('input', () => {
   state.threshold = Number(els.thresholdRange.value);
-  els.thresholdVal.textContent = state.threshold;
+  els.thresholdVal.textContent = `${state.threshold}%`;
+  syncThresholdPresets(state.threshold);
   state.showOriginal = false;
   scheduleRender();
 });
 
+els.thresholdPresets.addEventListener('click', (e) => {
+  const btn = e.target.closest('.preset-chip');
+  if (!btn) return;
+  const val = Number(btn.dataset.threshold);
+  state.threshold = val;
+  els.thresholdRange.value = val;
+  els.thresholdVal.textContent = `${val}%`;
+  syncThresholdPresets(val);
+  state.showOriginal = false;
+  scheduleRender();
+});
+
+// Ink boldness, color & trim
 els.strengthRange.addEventListener('input', () => {
   state.strength = Number(els.strengthRange.value);
   els.strengthVal.textContent = `${state.strength.toFixed(1)}x`;
@@ -162,20 +182,8 @@ els.strengthRange.addEventListener('input', () => {
   scheduleRender();
 });
 
-// Ink, Background & Trim
 els.inkColor.addEventListener('change', () => {
   state.inkColor = els.inkColor.value;
-  state.showOriginal = false;
-  updatePreview();
-});
-
-els.bgMode.addEventListener('change', () => {
-  state.bgMode = els.bgMode.value;
-  if (state.bgMode === 'transparent' && state.format === 'jpg') {
-    state.format = 'png';
-    els.exportFormat.value = 'png';
-    els.kbLimitWrap.hidden = true;
-  }
   state.showOriginal = false;
   updatePreview();
 });
@@ -186,18 +194,14 @@ els.optTrim.addEventListener('change', () => {
   updatePreview();
 });
 
-// Export format & Max KB
+// Single Output Format dropdown (controls both file type & background together)
 els.exportFormat.addEventListener('change', () => {
-  state.format = els.exportFormat.value;
-  const isJpg = state.format === 'jpg';
-  els.kbLimitWrap.hidden = !isJpg;
-
-  if (isJpg && state.bgMode !== 'white') {
-    state.bgMode = 'white';
-    els.bgMode.value = 'white';
-    state.showOriginal = false;
-    updatePreview();
-  }
+  const [format, bgMode] = els.exportFormat.value.split('-');
+  state.format = format;
+  state.bgMode = bgMode;
+  els.kbLimitWrap.hidden = format !== 'jpg';
+  state.showOriginal = false;
+  updatePreview();
 });
 
 els.maxKb.addEventListener('input', () => {
@@ -214,13 +218,13 @@ els.btnCompare.addEventListener('click', () => {
 els.btnReset.addEventListener('click', () => {
   resetAllState();
   els.thresholdRange.value = state.threshold;
-  els.thresholdVal.textContent = state.threshold;
+  els.thresholdVal.textContent = `${state.threshold}%`;
+  syncThresholdPresets(state.threshold);
   els.strengthRange.value = state.strength;
   els.strengthVal.textContent = `${state.strength.toFixed(1)}x`;
   els.inkColor.value = state.inkColor;
-  els.bgMode.value = state.bgMode;
   els.optTrim.checked = state.autoTrim;
-  els.exportFormat.value = state.format;
+  els.exportFormat.value = `${state.format}-${state.bgMode}`;
   els.kbLimitWrap.hidden = true;
   els.maxKb.value = '';
   updateUploadUI();

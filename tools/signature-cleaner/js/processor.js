@@ -59,7 +59,8 @@ export function renderSignature(targetCanvas, state) {
   const imageData = workCtx.getImageData(0, 0, w, h);
   const data = imageData.data;
 
-  const threshold = state.threshold;
+  // Map 0–100% slider (higher = stronger removal) to 245–80 brightness cutoff
+  const threshold = 245 - (state.threshold / 100) * 165;
   const falloff = Math.max(25, threshold * 0.45);
   const strength = state.strength;
   const isWhiteBg = state.bgMode === 'white';
@@ -151,7 +152,7 @@ export function renderSignature(targetCanvas, state) {
     return {
       width: w,
       height: h,
-      metaText: 'No ink detected — slide Background Removal higher',
+      metaText: 'No ink detected — slide Background Removal lower',
     };
   }
 
