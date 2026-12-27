@@ -38,8 +38,8 @@ const TOOLS = [
   {
     id: 'id-card-combiner',
     name: 'Front & Back ID Card Combiner',
-    path: '#',
-    active: false,
+    path: 'tools/id-card-combiner/index.html',
+    active: true,
   },
   {
     id: 'signature-cleaner',

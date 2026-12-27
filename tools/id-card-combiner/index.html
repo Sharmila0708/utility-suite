@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Front & Back ID Card Combiner — Merge ID to A4 PDF or JPG | QuickPrep Tools</title>
+  <meta
+    name="description"
+    content="Combine front and back photos of your ID card into one print-ready A4 PDF or single JPG image. 100% private on-device processing with zero uploads."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../shared/css/tokens.css" />
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="../../shared/css/components.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container idc-page">
+    <section class="idc-hero">
+      <div class="idc-badge">🔒 100% On-Device · No Server Uploads</div>
+      <h1>Front & Back ID Card Combiner</h1>
+      <p>
+        Merge both sides of an Aadhaar, PAN, Driving License, or Employee ID into one clean
+        <strong>A4 print sheet (PDF)</strong> or <strong>single JPG/PNG</strong> in seconds.
+      </p>
+    </section>
+
+    <section class="idc-workspace">
+      <!-- LEFT PANEL: Uploads & Controls -->
+      <div class="idc-controls">
+        <!-- Upload Pair -->
+        <div class="card idc-panel">
+          <div class="idc-panel-header">
+            <h2>1. Upload Both Sides</h2>
+            <button type="button" id="btn-swap" class="btn-ghost-sm" title="Swap Front and Back">
+              ⇅ Swap Sides
+            </button>
+          </div>
+
+          <div class="idc-upload-grid">
+            <!-- Front Dropzone -->
+            <div class="idc-slot" data-side="front">
+              <div class="idc-slot-top">
+                <span class="idc-slot-label">Front Side</span>
+                <div class="idc-slot-actions">
+                  <button type="button" class="icon-btn" data-action="rotate" data-side="front" title="Rotate 90°" disabled>↻</button>
+                  <button type="button" class="icon-btn" data-action="clear" data-side="front" title="Remove" disabled>✕</button>
+                </div>
+              </div>
+              <label class="idc-dropzone" id="drop-front">
+                <input type="file" id="input-front" accept="image/*" hidden />
+                <div class="idc-drop-empty" id="empty-front">
+                  <span class="idc-drop-icon">🪪</span>
+                  <strong>Upload Front</strong>
+                  <span>Tap or drag photo</span>
+                </div>
+                <img id="thumb-front" class="idc-thumb" alt="ID Front preview" hidden />
+              </label>
+            </div>
+
+            <!-- Back Dropzone -->
+            <div class="idc-slot" data-side="back">
+              <div class="idc-slot-top">
+                <span class="idc-slot-label">Back Side</span>
+                <div class="idc-slot-actions">
+                  <button type="button" class="icon-btn" data-action="rotate" data-side="back" title="Rotate 90°" disabled>↻</button>
+                  <button type="button" class="icon-btn" data-action="clear" data-side="back" title="Remove" disabled>✕</button>
+                </div>
+              </div>
+              <label class="idc-dropzone" id="drop-back">
+                <input type="file" id="input-back" accept="image/*" hidden />
+                <div class="idc-drop-empty" id="empty-back">
+                  <span class="idc-drop-icon">🔄</span>
+                  <strong>Upload Back</strong>
+                  <span>Tap or drag photo</span>
+                </div>
+                <img id="thumb-back" class="idc-thumb" alt="ID Back preview" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layout & Options -->
+        <div class="card idc-panel">
+          <h2>2. Layout & Style</h2>
+
+          <div class="idc-field">
+            <label>Output Layout</label>
+            <div class="idc-segmented" id="layout-group">
+              <button type="button" class="seg-btn active" data-layout="a4-vertical">A4 Print Sheet</button>
+              <button type="button" class="seg-btn" data-layout="stack-vertical">Vertical Stack</button>
+              <button type="button" class="seg-btn" data-layout="side-by-side">Side by Side</button>
+            </div>
+          </div>
+
+          <div class="idc-field-row">
+            <div class="idc-field">
+              <label for="fit-mode">Image Framing</label>
+              <select id="fit-mode" class="idc-select">
+                <option value="cover">Fill Card Frame (CR80)</option>
+                <option value="contain">Fit Whole Photo (No Crop)</option>
+              </select>
+            </div>
+
+            <div class="idc-field">
+              <label for="color-mode">Color Mode</label>
+              <select id="color-mode" class="idc-select">
+                <option value="color">Original Color</option>
+                <option value="bw">B&W Photocopy (Xerox)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="idc-field">
+            <label for="gap-range">Spacing Between Cards: <strong id="gap-value">24 px</strong></label>
+            <input type="range" id="gap-range" min="0" max="80" step="4" value="24" />
+          </div>
+
+          <div class="idc-toggles">
+            <label class="idc-check">
+              <input type="checkbox" id="opt-cutlines" checked />
+              <span>Show dashed border / cut guide</span>
+            </label>
+            <label class="idc-check">
+              <input type="checkbox" id="opt-watermark" />
+              <span>Add "FOR VERIFICATION ONLY" watermark</span>
+            </label>
+          </div>
+
+          <div class="idc-field" id="watermark-text-wrap" hidden>
+            <label for="watermark-text">Custom Watermark Text</label>
+            <input
+              type="text"
+              id="watermark-text"
+              class="idc-input"
+              value="FOR VERIFICATION ONLY"
+              maxlength="48"
+            />
+          </div>
+        </div>
+
+        <!-- Export Controls -->
+        <div class="card idc-panel">
+          <h2>3. Download</h2>
+
+          <div class="idc-field-row">
+            <div class="idc-field">
+              <label for="export-format">File Format</label>
+              <select id="export-format" class="idc-select">
+                <option value="pdf">A4 / Print PDF (.pdf)</option>
+                <option value="jpg">JPG Image (.jpg)</option>
+                <option value="png">PNG Image (.png)</option>
+              </select>
+            </div>
+
+            <div class="idc-field" id="kb-limit-wrap" hidden>
+              <label for="max-kb">Max Size (Optional KB)</label>
+              <input
+                type="number"
+                id="max-kb"
+                class="idc-input"
+                placeholder="e.g. 200 (leave blank = HD)"
+                min="20"
+                max="5000"
+              />
+            </div>
+          </div>
+
+          <div class="idc-download-bar">
+            <button type="button" id="btn-download" class="btn-primary idc-download-btn" disabled>
+              Download Combined File
+            </button>
+            <p class="idc-status" id="export-status">Upload both front and back images to enable download.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Live Sheet Preview -->
+      <div class="card idc-preview-card">
+        <div class="idc-preview-header">
+          <div>
+            <h2>Live Preview</h2>
+            <span class="idc-meta" id="preview-meta">A4 Sheet · CR80 Standard (85.6 × 54 mm)</span>
+          </div>
+          <button type="button" id="btn-reset" class="btn-ghost-sm">Reset All</button>
+        </div>
+
+        <div class="idc-canvas-stage">
+          <canvas id="preview-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO & Helpful Info -->
+    <section class="idc-info-grid">
+      <article class="card idc-info-card">
+        <h3>How It Works</h3>
+        <ol>
+          <li>Upload the <strong>Front</strong> and <strong>Back</strong> photos of your ID card.</li>
+          <li>Choose <strong>A4 Print Sheet</strong> for printing or <strong>Vertical / Side-by-Side</strong> for online KYC uploads.</li>
+          <li>Optional: switch to <strong>B&W Photocopy</strong> mode or add a verification watermark.</li>
+          <li>Click <strong>Download</strong> to save an instant PDF, JPG, or PNG—all processed locally on your device.</li>
+        </ol>
+      </article>
+
+      <article class="card idc-info-card">
+        <h3>Frequently Asked Questions</h3>
+        <p><strong>Are my ID card photos uploaded anywhere?</strong><br />No. Everything runs inside your browser using HTML5 Canvas. Your ID images never leave your phone or computer.</p>
+        <p><strong>What size are the cards on the A4 sheet?</strong><br />Cards are sized to the universal ISO CR80 standard (85.6 × 54 mm), matching Aadhaar, PAN, driving licenses, and ATM cards.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- Client-side jsPDF 4.2.1 for instant PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
