@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo + Signature Combiner | QuickPrep Tools</title>
+  <meta
+    name="description"
+    content="Combine your passport photo and handwritten signature into one clean JPG or PNG with optional Name & Date stamp and KB size limit. Processed locally in your browser."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../shared/css/tokens.css" />
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="../../shared/css/components.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container comb-page">
+    <section class="comb-hero">
+      <div class="comb-badge">🔒 On-Device Processing · No Server Uploads</div>
+      <h1>Photo + Signature Combiner</h1>
+      <p>
+        Join your passport photo and signature into <strong>one clean JPG or PNG</strong> for
+        exam and job portals—with exact pixel dimensions and an optional KB file-size limit.
+      </p>
+    </section>
+
+    <section class="comb-workspace">
+      <!-- LEFT PANEL: Controls -->
+      <div class="comb-controls">
+        <!-- 1. Upload Photo -->
+        <div class="card comb-panel">
+          <div class="comb-panel-header">
+            <h2>1. Upload Photo</h2>
+            <div class="comb-actions">
+              <button type="button" id="btn-photo-rotate" class="btn-ghost-sm" disabled>↻ Rotate</button>
+              <button type="button" id="btn-photo-clear" class="btn-ghost-sm" disabled>✕ Clear</button>
+            </div>
+          </div>
+
+          <label class="comb-dropzone" id="photo-drop-zone">
+            <input type="file" id="photo-input" accept="image/*" hidden />
+            <div class="comb-drop-empty" id="photo-drop-empty">
+              <span class="comb-drop-icon">🪪</span>
+              <strong>Tap or drag passport photo</strong>
+              <span>JPG, PNG, or WebP</span>
+            </div>
+            <img id="photo-thumb" class="comb-thumb" alt="Uploaded passport photo" hidden />
+          </label>
+          <span class="comb-hint">
+            Need a white background first? Try <a href="../passport-photo-maker/index.html">Passport Photo Maker</a>.
+          </span>
+        </div>
+
+        <!-- 2. Upload Signature -->
+        <div class="card comb-panel">
+          <div class="comb-panel-header">
+            <h2>2. Upload Signature</h2>
+            <div class="comb-actions">
+              <button type="button" id="btn-sig-rotate" class="btn-ghost-sm" disabled>↻ Rotate</button>
+              <button type="button" id="btn-sig-clear" class="btn-ghost-sm" disabled>✕ Clear</button>
+            </div>
+          </div>
+
+          <label class="comb-dropzone" id="sig-drop-zone">
+            <input type="file" id="sig-input" accept="image/*" hidden />
+            <div class="comb-drop-empty" id="sig-drop-empty">
+              <span class="comb-drop-icon">✍️</span>
+              <strong>Tap or drag signature image</strong>
+              <span>Clean PNG or photo on white paper</span>
+            </div>
+            <img id="sig-thumb" class="comb-thumb" alt="Uploaded signature" hidden />
+          </label>
+
+          <label class="comb-check">
+            <input type="checkbox" id="chk-clean-sig" />
+            <span>Auto-clean gray paper background on signature</span>
+          </label>
+          <label class="comb-check">
+            <input type="checkbox" id="chk-trim-sig" checked />
+            <span>Trim empty white margins around signature</span>
+          </label>
+          <span class="comb-hint">
+            For heavy shadows or ink tweaks, clean it in <a href="../signature-cleaner/index.html">Paper Signature Cleaner</a> first.
+          </span>
+        </div>
+
+        <!-- 3. Layout & Details -->
+        <div class="card comb-panel">
+          <h2>3. Layout & Details</h2>
+
+          <div class="comb-field">
+            <label for="layout-preset">Layout & Output Size</label>
+            <select id="layout-preset" class="comb-select">
+              <option value="vertical-400x600">Photo on Top · 400 × 600 px (Standard Vertical)</option>
+              <option value="vertical-350x550">Photo on Top · 350 × 550 px (Compact Vertical)</option>
+              <option value="vertical-250x350">Photo on Top · 250 × 350 px (Small Vertical)</option>
+              <option value="horizontal-600x400">Side-by-Side · 600 × 400 px</option>
+              <option value="custom">Custom Size (Enter Width × Height)</option>
+            </select>
+          </div>
+
+          <div class="comb-custom-grid" id="custom-size-wrap" hidden>
+            <div class="comb-field">
+              <label for="custom-width">Width (px)</label>
+              <input type="number" id="custom-width" class="comb-input" min="100" max="2000" value="400" />
+            </div>
+            <div class="comb-field">
+              <label for="custom-height">Height (px)</label>
+              <input type="number" id="custom-height" class="comb-input" min="100" max="2000" value="600" />
+            </div>
+            <div class="comb-field comb-span-2">
+              <label for="custom-layout">Arrangement</label>
+              <select id="custom-layout" class="comb-select">
+                <option value="vertical">Photo on Top · Signature Below</option>
+                <option value="horizontal">Side-by-Side (Photo Left · Signature Right)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="comb-field">
+            <label for="sig-share-range">
+              Signature Space: <strong id="sig-share-val">26%</strong>
+            </label>
+            <input type="range" id="sig-share-range" min="18" max="55" step="1" value="26" />
+          </div>
+
+          <div class="comb-field">
+            <label>Photo Framing</label>
+            <div class="comb-segmented" id="photo-fit-group" role="group" aria-label="Photo framing">
+              <button type="button" class="fit-btn is-active" data-fit="top">Fill (Keep Head)</button>
+              <button type="button" class="fit-btn" data-fit="center">Fill (Center)</button>
+              <button type="button" class="fit-btn" data-fit="contain">Show Full</button>
+            </div>
+          </div>
+
+          <div class="comb-field">
+            <label>Signature Framing</label>
+            <div class="comb-segmented" id="sig-fit-group" role="group" aria-label="Signature framing">
+              <button type="button" class="fit-btn is-active" data-sig-fit="contain">Fit</button>
+              <button type="button" class="fit-btn" data-sig-fit="cover">Fill</button>
+              <button type="button" class="fit-btn" data-sig-fit="stretch">Stretch</button>
+            </div>
+            <span class="comb-hint" id="sig-fit-hint">
+              Keeps the full signature visible without cutting off letters.
+            </span>
+          </div>
+
+          <div class="comb-field">
+            <label for="sig-zoom-range">
+              Signature Size: <strong id="sig-zoom-val">100%</strong>
+            </label>
+            <input type="range" id="sig-zoom-range" min="60" max="200" step="5" value="100" />
+          </div>
+
+          <div class="comb-check-row">
+            <label class="comb-check">
+              <input type="checkbox" id="chk-border" checked />
+              <span>Outer border</span>
+            </label>
+            <label class="comb-check">
+              <input type="checkbox" id="chk-divider" checked />
+              <span>Divider line</span>
+            </label>
+          </div>
+
+          <div class="comb-stamp-box">
+            <label class="comb-check">
+              <input type="checkbox" id="chk-stamp" />
+              <span>Add Name & Date below photo (optional)</span>
+            </label>
+
+            <div class="comb-stamp-fields" id="stamp-fields" hidden>
+              <div class="comb-field">
+                <label for="stamp-name">Name</label>
+                <input type="text" id="stamp-name" class="comb-input" maxlength="48" placeholder="e.g. FULL NAME" />
+              </div>
+              <div class="comb-field">
+                <label for="stamp-date">Date</label>
+                <input type="text" id="stamp-date" class="comb-input" maxlength="24" placeholder="e.g. 28/12/2026" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Download -->
+        <div class="card comb-panel">
+          <h2>4. Download</h2>
+
+          <div class="comb-field">
+            <label for="export-format">Output Format</label>
+            <select id="export-format" class="comb-select">
+              <option value="jpg">White Background JPG (.jpg) — For Portals</option>
+              <option value="png">Sharp PNG (.png) — Lossless Copy</option>
+            </select>
+          </div>
+
+          <div class="comb-field" id="kb-limit-wrap">
+            <label for="max-kb">Max Size (Optional KB)</label>
+            <input
+              type="number"
+              id="max-kb"
+              class="comb-input"
+              placeholder="e.g. 50 (leave blank = HD)"
+              min="10"
+              max="2000"
+            />
+          </div>
+
+          <div class="comb-download-bar">
+            <button type="button" id="btn-download" class="comb-download-btn" disabled>
+              Download Combined Image
+            </button>
+            <p class="comb-status" id="export-status">
+              Upload both your photo and signature to enable download.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Live Preview -->
+      <div class="card comb-preview-card">
+        <div class="comb-preview-header">
+          <div>
+            <h2>Live Preview</h2>
+            <span class="comb-meta" id="preview-meta">400 × 600 px · Photo on Top</span>
+          </div>
+          <button type="button" id="btn-reset" class="btn-ghost-sm">Reset</button>
+        </div>
+
+        <div class="comb-canvas-stage">
+          <canvas id="preview-canvas"></canvas>
+        </div>
+
+        <p class="comb-disclaimer">
+          Dimension and KB limits vary by portal—double-check your form's exact upload rules before submitting.
+        </p>
+      </div>
+    </section>
+
+    <!-- Helpful Info -->
+    <section class="comb-info-grid">
+      <article class="card comb-info-card">
+        <h3>How to Use</h3>
+        <ol>
+          <li>Upload your passport photo in <strong>Step 1</strong> and your signature image in <strong>Step 2</strong>.</li>
+          <li>Pick a stacked or side-by-side layout (or enter exact pixel dimensions under <strong>Custom Size</strong>).</li>
+          <li>Use <strong>Signature Framing</strong> (<strong>Fit</strong>, <strong>Fill</strong>, or <strong>Stretch</strong>) and <strong>Signature Size</strong> to fill the signature box neatly.</li>
+          <li>Set a <strong>Max Size (KB)</strong> if your form specifies one, then click <strong>Download Combined Image</strong>.</li>
+        </ol>
+      </article>
+
+      <article class="card comb-info-card">
+        <h3>Frequently Asked Questions</h3>
+        <p><strong>Are my photo and signature uploaded anywhere?</strong><br />No. Both images are combined and compressed directly inside your browser memory.</p>
+        <p><strong>Can I use transparent PNG signatures?</strong><br />Yes. Transparent backgrounds are placed onto pure white so your signature stays crisp in JPG exports.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

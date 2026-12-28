@@ -53,11 +53,11 @@ const TOOLS = [
     path: 'tools/passport-photo-maker/index.html',
     active: true,
   },
-  {
-    id: 'audio-splitter',
-    name: 'Smart Audio Splitter',
-    path: '#',
-    active: false,
+    {
+    id: 'photo-signature-combiner',
+    name: 'Photo + Signature Combiner',
+    path: 'tools/photo-signature-combiner/index.html',
+    active: true,
   },
   {
     id: 'photo-to-text',
