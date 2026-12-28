@@ -59,12 +59,6 @@ const TOOLS = [
     path: 'tools/photo-signature-combiner/index.html',
     active: true,
   },
-  {
-    id: 'photo-to-text',
-    name: 'Photo-to-Text (OCR)',
-    path: '#',
-    active: false,
-  },
 ];
 
 export function initLayout({ activeTool = 'home', basePath = './', onBrandClick = null } = {}) {
