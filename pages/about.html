@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — QuickPrep Tools</title>
+  <title>About | QuickPrep Tools</title>
   <meta
     name="description"
-    content="Learn about QuickPrep Tools—free, zero-login browser utilities built for 100% on-device privacy."
+    content="About QuickPrep Tools — five free browser utilities for exam, college, visa, and job portal photo and signature uploads."
+  />
+  <meta property="og:title" content="About | QuickPrep Tools" />
+  <meta
+    property="og:description"
+    content="Five free browser utilities for everyday photo, ID card, and signature preparation."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,54 +22,213 @@
   <link rel="stylesheet" href="../shared/css/tokens.css" />
   <link rel="stylesheet" href="../shared/css/base.css" />
   <link rel="stylesheet" href="../shared/css/components.css" />
+
   <style>
-    .doc-page { padding: 40px 0 24px; }
-    .doc-card { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
-    .doc-card h2 { margin-top: 8px; }
-    .doc-card p, .doc-card li { color: var(--text-secondary); font-size: 0.95rem; }
-    .doc-card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .about-page {
+      padding: 36px 0 56px;
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .about-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .about-hero h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 3.5vw, 2.3rem);
+      color: var(--text-primary, #0f172a);
+    }
+
+    .about-hero p {
+      margin: 0;
+      max-width: 600px;
+      color: var(--text-secondary, #475569);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .about-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-card h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text-primary, #0f172a);
+    }
+
+    .about-card p {
+      margin: 0;
+      color: var(--text-secondary, #475569);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .about-card p a {
+      color: var(--brand-blue, #2563eb);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .about-card p a:hover {
+      text-decoration: underline;
+    }
+
+    .about-tools-list {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-tool-item {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #e2e8f0);
+      background: var(--bg-subtle, #f8fafc);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .about-tool-item a {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--brand-blue, #2563eb);
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .about-tool-item a:hover {
+      text-decoration: underline;
+    }
+
+    .about-tool-item span {
+      font-size: 0.88rem;
+      color: var(--text-secondary, #475569);
+      line-height: 1.5;
+    }
+
+    .about-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .about-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border, #cbd5e1);
+      color: var(--text-primary, #0f172a);
+      background: var(--surface, #ffffff);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .about-link-btn:hover {
+      border-color: var(--brand-blue, #2563eb);
+      color: var(--brand-blue, #2563eb);
+    }
+
+    @media (max-width: 720px) {
+      .about-page {
+        padding: 24px 0 40px;
+      }
+
+      .about-card {
+        padding: 20px;
+      }
+    }
   </style>
 </head>
 <body>
   <header id="site-header"></header>
 
-  <main class="container-narrow doc-page">
-    <article class="card doc-card">
+  <main class="container about-page">
+    <section class="about-hero">
       <h1>About QuickPrep Tools</h1>
       <p>
-        QuickPrep Tools was built to solve everyday digital headaches—like resizing a passport photo
-        to 50 KB, preparing a clean signature for an exam form, or splitting a long voice note—in
-        seconds, without creating an account or uploading private files to an unknown server.
+        Five simple browser tools built for students, job seekers, families, and older adults
+        handling everyday online forms.
       </p>
+    </section>
 
-      <h2>Our Core Principles</h2>
-      <ul>
-        <li>
-          <strong>100% On-Device Privacy:</strong> All image and file processing runs locally inside
-          your web browser. Your files never leave your device.
+    <section class="card about-card">
+      <h2>Why We Built This</h2>
+      <p>
+        Online exam, college, visa, and job applications often ask for very specific files — a
+        photo under 50 KB, a clean white-background signature, front and back of an ID card on one
+        page, or a combined photo and signature image. QuickPrep Tools keeps those everyday tasks
+        in one calm, jargon-free workspace.
+      </p>
+    </section>
+
+    <section class="card about-card">
+      <h2>Our Five Tools</h2>
+      <ul class="about-tools-list">
+        <li class="about-tool-item">
+          <a href="../tools/photo-size-prepper/index.html">Photo Size Prepper →</a>
+          <span>Crop, resize, and compress photos or signatures to exact pixel dimensions and KB limits for exam, passport, visa, and job portals.</span>
         </li>
-        <li>
-          <strong>Zero Login, Zero Friction:</strong> Come in, get your file ready, and leave
-          happy—no email walls, no watermarks, and no countdown timers.
+        <li class="about-tool-item">
+          <a href="../tools/id-card-combiner/index.html">ID Card Combiner →</a>
+          <span>Place front and back photos of a license, ID, or insurance card neatly onto one printable A4 PDF or JPG.</span>
         </li>
-        <li>
-          <strong>Built for Real Portal Rules:</strong> Presets are designed around strict dimension
-          and KB requirements used by exam, visa, banking, and job portals.
+        <li class="about-tool-item">
+          <a href="../tools/signature-cleaner/index.html">Paper Signature Cleaner →</a>
+          <span>Strip gray paper backgrounds from a phone photo of your handwritten signature and download a crisp transparent PNG or clean white JPG.</span>
+        </li>
+        <li class="about-tool-item">
+          <a href="../tools/passport-photo-maker/index.html">Passport Photo Maker →</a>
+          <span>Frame any everyday photo into a passport-size crop, remove the background locally, touch up edges with Erase and Restore brushes, and export on white, light blue, or transparent.</span>
+        </li>
+        <li class="about-tool-item">
+          <a href="../tools/photo-signature-combiner/index.html">Photo + Signature Combiner →</a>
+          <span>Join your passport photo and handwritten signature into one JPG or PNG with optional Name & Date stamp and KB file-size limit.</span>
         </li>
       </ul>
+    </section>
 
-      <h2>What’s Coming Next</h2>
+    <section class="card about-card">
+      <h2>Need Help or Found a Bug?</h2>
       <p>
-        We are actively expanding our free utility suite with a Front & Back ID Card Combiner,
-        Paper Signature Cleaner, Smart Audio Splitter, and Photo-to-Text (OCR) Extractor.
+        If a tool behaves strangely on your device or you have feedback to make it easier to use,
+        reach out anytime. For details on how files are handled, see our
+        <a href="./privacy.html">Privacy Policy</a>.
       </p>
-    </article>
+      <div class="about-cta">
+        <a href="../index.html" class="btn btn-primary">Explore All 5 Tools →</a>
+        <a href="./contact.html" class="about-link-btn">Contact Us</a>
+      </div>
+    </section>
   </main>
 
   <footer id="site-footer"></footer>
+
   <script type="module">
     import { initLayout } from '../shared/js/layout.js';
-    initLayout({ activeTool: 'about', basePath: '../' });
+    initLayout({ basePath: '../' });
   </script>
 </body>
 </html>
