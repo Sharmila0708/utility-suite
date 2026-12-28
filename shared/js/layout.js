@@ -48,6 +48,12 @@ const TOOLS = [
     active: true,
   },
   {
+    id: 'passport-photo-maker',
+    name: 'Passport Photo Maker',
+    path: 'tools/passport-photo-maker/index.html',
+    active: true,
+  },
+  {
     id: 'audio-splitter',
     name: 'Smart Audio Splitter',
     path: '#',

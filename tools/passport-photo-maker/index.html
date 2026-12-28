@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passport Photo Maker & Background Remover | QuickPrep Tools</title>
+  <meta
+    name="description"
+    content="Turn any everyday photo into a clean passport-size photo with a white, light blue, or transparent background. Processed locally inside your browser."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../shared/css/tokens.css" />
+  <link rel="stylesheet" href="../../shared/css/base.css" />
+  <link rel="stylesheet" href="../../shared/css/components.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container pass-page">
+    <section class="pass-hero">
+      <div class="pass-badge">🔒 On-Device Processing · No Server Uploads</div>
+      <h1>Passport Photo Maker</h1>
+      <p>
+        Turn an everyday photo (park, home wall, selfie, or group shot) into a crisp
+        <strong>passport-size photo</strong> with a clean white, light blue, or transparent background.
+      </p>
+    </section>
+
+    <section class="pass-workspace">
+      <!-- LEFT PANEL: Controls -->
+      <div class="pass-controls">
+        <!-- 1. Upload -->
+        <div class="card pass-panel">
+          <div class="pass-panel-header">
+            <h2>1. Upload Photo</h2>
+            <div class="pass-actions">
+              <button type="button" id="btn-rotate" class="btn-ghost-sm" disabled>↻ Rotate</button>
+              <button type="button" id="btn-clear" class="btn-ghost-sm" disabled>✕ Clear</button>
+            </div>
+          </div>
+
+          <label class="pass-dropzone" id="drop-zone">
+            <input type="file" id="input-file" accept="image/*" hidden />
+            <div class="pass-drop-empty" id="drop-empty">
+              <span class="pass-drop-icon">📸</span>
+              <strong>Tap or drag any photo</strong>
+              <span>Clear face facing forward works best</span>
+            </div>
+            <img id="thumb-preview" class="pass-thumb" alt="Uploaded photo" hidden />
+          </label>
+        </div>
+
+        <!-- 2. Size & Frame -->
+        <div class="card pass-panel">
+          <div class="pass-panel-header">
+            <h2>2. Size & Frame</h2>
+            <button type="button" id="btn-center" class="btn-ghost-sm" disabled>Center</button>
+          </div>
+
+          <div class="pass-field">
+            <label for="passport-size">Photo Size</label>
+            <select id="passport-size" class="pass-select">
+              <option value="35x45">35 × 45 mm (Standard Passport · 413 × 531 px)</option>
+              <option value="2x2">2 × 2 in (Square / Visa · 600 × 600 px)</option>
+              <option value="35x35">35 × 35 mm (Square ID · 413 × 413 px)</option>
+            </select>
+          </div>
+
+          <div class="pass-field">
+            <label for="zoom-range">
+              Zoom: <strong id="zoom-val">1.0x</strong>
+            </label>
+            <input type="range" id="zoom-range" min="1.0" max="6.0" step="0.05" value="1.0" disabled />
+            <span class="pass-hint">
+              Drag the photo inside the preview to place your face and shoulders inside the oval guide.
+            </span>
+          </div>
+        </div>
+
+        <!-- 3. Remove Background -->
+        <div class="card pass-panel">
+          <h2>3. Remove Background</h2>
+
+          <button type="button" id="btn-remove-bg" class="pass-action-btn" disabled>
+            Remove Background
+          </button>
+          <p class="pass-status" id="ai-status">
+            Frame your face first, then click Remove Background.
+          </p>
+
+          <div class="pass-result-controls" id="result-controls" hidden>
+            <div class="pass-field">
+              <label for="edge-range">
+                Edge Cleanup: <strong id="edge-val">75%</strong>
+              </label>
+              <input type="range" id="edge-range" min="0" max="100" step="1" value="75" />
+              <div class="pass-scale-labels">
+                <span>← Keep more hair</span>
+                <span>Trim halo →</span>
+              </div>
+            </div>
+
+            <div class="pass-field">
+              <label for="brightness-range">
+                Face Brightness: <strong id="brightness-val">100%</strong>
+              </label>
+              <input type="range" id="brightness-range" min="80" max="130" step="1" value="100" />
+            </div>
+
+            <!-- Touch-Up Brush -->
+            <div class="pass-brush-section">
+              <div class="pass-field">
+                <label>Touch-Up Brush (Optional)</label>
+                <div class="pass-segmented" id="brush-mode-group" role="group" aria-label="Touch-up brush mode">
+                  <button type="button" class="brush-btn is-active" data-mode="view">View</button>
+                  <button type="button" class="brush-btn is-erase" data-mode="erase">Erase</button>
+                  <button type="button" class="brush-btn is-restore" data-mode="restore">Restore</button>
+                </div>
+                <span class="pass-hint" id="brush-hint">
+                  Pick Erase to remove stray spots, or Restore to bring back missing parts.
+                </span>
+              </div>
+
+              <div class="pass-field" id="brush-size-wrap" hidden>
+                <label for="brush-size-range">
+                  Brush Size: <strong id="brush-size-val">26 px</strong>
+                </label>
+                <input type="range" id="brush-size-range" min="8" max="80" step="2" value="26" />
+              </div>
+
+              <div class="pass-brush-actions">
+                <button type="button" id="btn-undo" class="btn-ghost-sm" disabled>↶ Undo</button>
+                <button type="button" id="btn-clear-edits" class="btn-ghost-sm" disabled>Clear Edits</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Download -->
+        <div class="card pass-panel">
+          <h2>4. Download</h2>
+
+          <div class="pass-field">
+            <label for="export-format">Output Format</label>
+            <select id="export-format" class="pass-select">
+              <option value="jpg-white">White Background JPG (.jpg) — For Portals</option>
+              <option value="jpg-blue">Light Blue JPG (.jpg) — ID Cards & Forms</option>
+              <option value="png-transparent">Transparent PNG (.png) — For PDFs & Docs</option>
+              <option value="png-white">White Background PNG (.png) — Clean Copy</option>
+            </select>
+          </div>
+
+          <div class="pass-field" id="kb-limit-wrap">
+            <label for="max-kb">Max Size (Optional KB)</label>
+            <input
+              type="number"
+              id="max-kb"
+              class="pass-input"
+              placeholder="e.g. 50 (leave blank = HD)"
+              min="10"
+              max="2000"
+            />
+          </div>
+
+          <div class="pass-download-bar">
+            <button type="button" id="btn-download" class="pass-download-btn" disabled>
+              Download Passport Photo
+            </button>
+            <p class="pass-status" id="export-status">
+              Remove the background first to enable download.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Live Preview & Cropper -->
+      <div class="card pass-preview-card">
+        <div class="pass-preview-header">
+          <div>
+            <h2>Live Preview</h2>
+            <span class="pass-meta" id="preview-meta">Waiting for photo...</span>
+          </div>
+          <div class="pass-preview-controls">
+            <button type="button" id="btn-mode-toggle" class="btn-ghost-sm" hidden>
+              Adjust Crop
+            </button>
+            <button type="button" id="btn-reset" class="btn-ghost-sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="pass-canvas-stage is-checkerboard" id="canvas-stage">
+          <div class="pass-stage-empty" id="stage-empty">
+            Your photo and passport crop guide will appear here.
+          </div>
+
+          <div class="pass-preview-frame" id="preview-frame" hidden>
+            <canvas id="preview-canvas"></canvas>
+
+            <!-- Guide overlay (never burned into the downloaded image) -->
+            <svg
+              id="guide-overlay"
+              class="pass-guide-overlay"
+              viewBox="0 0 100 130"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <line x1="8" y1="52" x2="92" y2="52" stroke="rgba(255,255,255,0.65)" stroke-width="0.6" stroke-dasharray="2.5 2.5" />
+              <ellipse cx="50" cy="52" rx="26" ry="34" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="0.9" stroke-dasharray="3.5 2.5" />
+              <ellipse cx="50" cy="52" rx="26" ry="34" fill="none" stroke="rgba(37,99,235,0.65)" stroke-width="0.5" stroke-dasharray="3.5 2.5" />
+            </svg>
+
+            <!-- Desktop brush ring preview -->
+            <div id="brush-cursor" class="pass-brush-cursor" hidden aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <p class="pass-disclaimer">
+          Tip: Great for college forms, resumes, and ID cards. Strict government passport or visa portals may still require studio lighting and a neutral posture.
+        </p>
+      </div>
+    </section>
+
+    <!-- Helpful Info -->
+    <section class="pass-info-grid">
+      <article class="card pass-info-card">
+        <h3>How to Get the Best Result</h3>
+        <ol>
+          <li>Pick a photo where your face is well-lit and facing forward (even an outdoor or group photo works).</li>
+          <li>Choose your size, drag the photo, and zoom in so your head fits neatly inside the oval guide.</li>
+          <li>Click <strong>Remove Background</strong>—your browser downloads a small AI model the first time and caches it afterward.</li>
+          <li>Use <strong>Erase / Restore</strong> to clean up any stray spots, choose your format, and download.</li>
+        </ol>
+      </article>
+
+      <article class="card pass-info-card">
+        <h3>Frequently Asked Questions</h3>
+        <p><strong>Are my photos uploaded to a server?</strong><br />No. Cropping, background removal, touch-ups, and resizing happen locally in your browser memory.</p>
+        <p><strong>Why does the first click take a few seconds?</strong><br />Your browser downloads the lightweight portrait AI model once and saves it in cache, so later photos process much faster.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
